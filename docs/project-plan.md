@@ -1,17 +1,17 @@
 # Project plan: `aws-event-driven-lakehouse-snowflake`
 
-Portfolio repo 1 from Part J of [INTERVIEW.md](https://github.com/JaiSharma-10/root/blob/main/INTERVIEW.md), changed to build the data first and the infrastructure after it.
+Portfolio repo 1 from Part F of [INTERVIEW.md](https://github.com/JaiSharma-10/root/blob/main/INTERVIEW.md), changed to build the data first and the infrastructure after it.
 
 **The pipeline:** synthetic card transactions are dropped into S3, and AWS validates and cleans them. Snowflake loads the result and dbt builds the analytics tables. The pipeline is monitored, tested, cheap, and torn down at the end of each session.
 
-**Timeline:** 5 weeks at 8–10 hours a week (about 1.5 hours on weekdays, 3–4 hours at the weekend). Part J gave this repo 3 weeks; putting the data first adds a week, and 5 is realistic.
+**Timeline:** 5 weeks at 8–10 hours a week (about 1.5 hours on weekdays, 3–4 hours at the weekend). The first plan gave this repo 3 weeks; putting the data first adds a week, and 5 is realistic.
 
 **How it's run:**
 - Build and code reviews happen in Claude Code (`claude-personal.ps1`).
 - Learning, quizzes and mock interviews happen in the claude.ai Project "DE Project".
 - Both use the personal account only.
 
-## Ground rules (from J.1)
+## Ground rules (from F.1)
 
 - Personal GitHub account, public or synthetic data only, no work code or names.
 - No secrets in Git: gitleaks, push protection, `.env.example` only.
@@ -34,13 +34,13 @@ Portfolio repo 1 from Part J of [INTERVIEW.md](https://github.com/JaiSharma-10/r
 
 | Day | Task | What you learn | Done when |
 |---|---|---|---|
-| **1** | Personal GitHub: 2FA, secret scanning and push protection on. Create the repo with the J.4 layout: `.gitignore`, MIT `LICENSE`, `.env.example`, README skeleton (J.5) | Secret hygiene from commit 1 | Repo exists; `.gitignore` covers `.env`, `*.tfstate`, `data/` |
-| **2** | `pre-commit` (gitleaks, ruff), a `Makefile` (`setup`, `test`), and the CI workflow from J.4. Protect `main`; work only through PRs from now on | CI/CD and engineering standards | Green check on your first PR |
+| **1** | Personal GitHub: 2FA, secret scanning and push protection on. Create the repo with the F.5 layout: `.gitignore`, MIT `LICENSE`, `.env.example`, README skeleton (F.6) | Secret hygiene from commit 1 | Repo exists; `.gitignore` covers `.env`, `*.tfstate`, `data/` |
+| **2** | `pre-commit` (gitleaks, ruff), a `Makefile` (`setup`, `test`), and the CI workflow from F.5. Protect `main`; work only through PRs from now on | CI/CD and engineering standards | Green check on your first PR |
 | **3** | **No code. Write `docs/architecture.md`, the data contract:** entities (customers, cards, merchants, transactions); the grain of each file; natural keys; event time vs ingest time; S3 path and partition scheme; file format; the defects you'll inject | Designing before building | You can answer the 4 questions below |
 | **4** | Generator v1: seeded and deterministic; writes batches of files to a local `data/` folder in your S3 path layout | Reproducible test data | A pytest proves that the same seed gives byte-identical output |
 | **5** | Generator v2: defects at configurable rates (duplicate transaction IDs, events 1–5 days late, null keys, negative amounts, a new column appearing mid-run) | Thinking like the system that has to handle bad data | Tests check that each defect shows up at roughly its configured rate |
 | **6** (weekend) | AWS: MFA on the root account, an admin identity (not root), a $5 budget alarm, the region `ap-south-1`, a CLI profile. Snowflake trial: XS warehouse, 60-second auto-suspend, a resource monitor. Terraform: **one** versioned S3 bucket, `apply`, then `destroy` | Cost guardrails; what Terraform state is | Bucket created and destroyed; the budget alarm email is confirmed |
-| **7** | Profile README (J.6). Write `docs/retro-week1.md`: 3 things you learned, 1 you're unsure about. Then a quiz on the week | Explaining your choices | Retro committed; quiz done |
+| **7** | Profile README (F.7). Write `docs/retro-week1.md`: 3 things you learned, 1 you're unsure about. Then a quiz on the week | Explaining your choices | Retro committed; quiz done |
 
 **Day 3 questions. Answer them in writing before you build the generator:**
 
@@ -76,4 +76,4 @@ Portfolio repo 1 from Part J of [INTERVIEW.md](https://github.com/JaiSharma-10/r
 
 ## After `v1.0`
 
-Move on to repo 2, `airflow-batch-backfills`, from Part J.
+Move on to repo 2, `airflow-batch-backfills`, from Part F (§F.4.1).
