@@ -1,0 +1,11 @@
+*.env
+*.pem
+credentials*
+.venv/
+__pycache__/
+.terraform/
+*.tfstate
+*.tfstate.*
+/data/
+.env.* 
+!.env.example
