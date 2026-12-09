@@ -68,7 +68,7 @@ Portfolio repo 1 from Part F of [INTERVIEW.md](https://github.com/JaiSharma-10/r
 
 | Week | Status | Notes |
 |---|---|---|
-| 1 | not started | |
+| 1 | in progress (Day 1 done) | Day 1 done 2026-12-10 (PR #3): `.gitignore`, `.env.example`, README skeleton with disclaimer; 2FA, secret scanning and push protection on (user confirmed). Carry-overs: tidy the README disclaimer (space after `>`, full stop, blank lines) in the Day 2 PR; add the Snowflake auth variable to `.env.example` on Day 6. Next: Day 2 (pre-commit, Makefile, CI) |
 | 2 | not started | |
 | 3 | not started | |
 | 4 | not started | |
