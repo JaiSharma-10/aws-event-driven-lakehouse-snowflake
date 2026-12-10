@@ -7,5 +7,5 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 /data/
-.env.* 
+.env.*
 !.env.example
