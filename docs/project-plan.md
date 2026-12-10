@@ -68,7 +68,7 @@ Portfolio repo 1 from Part F of [INTERVIEW.md](https://github.com/JaiSharma-10/r
 
 | Week | Status | Notes |
 |---|---|---|
-| 1 | in progress (Day 1 done) | Day 1 done 2026-12-10 (PR #3): `.gitignore`, `.env.example`, README skeleton with disclaimer; 2FA, secret scanning and push protection on (user confirmed). Carry-overs: tidy the README disclaimer (space after `>`, full stop, blank lines) in the Day 2 PR; add the Snowflake auth variable to `.env.example` on Day 6. Next: Day 2 (pre-commit, Makefile, CI) |
+| 1 | in progress (Days 1–2 done) | Day 1 done 2026-12-10 (PR #3): `.gitignore`, `.env.example`, README skeleton with disclaimer; 2FA, secret scanning and push protection on (user confirmed). Day 2 done 2026-12-11 (PR #5, CI green on the PR and on `main`): pinned `requirements-dev.txt`, pre-commit (pre-commit-hooks, gitleaks, ruff), `Makefile` (setup, lint, test), 2 tests in `tests/test_env_example.py`, CI (`pull_request` + push to `main`, `contents: read`), ruleset on `main` (PR required, required check `test`, no force push or deletion). PR #5 was merged before review; merge only after review from now on. Carry-overs for the Day 3 PR: Makefile `python -m pip` / `python -m pytest`; full stop at the end of the README disclaimer; gitleaks in CI scans only staged changes, so it checks nothing there (decide on a fix). Snowflake auth variable in `.env.example` on Day 6. Open Day 2 review questions: gitleaks in both places, effect of pinning, job-level vs top-level `permissions`, whether test 2 should depend on test 1. Next: Day 3 (data contract, no code) |
 | 2 | not started | |
 | 3 | not started | |
 | 4 | not started | |
