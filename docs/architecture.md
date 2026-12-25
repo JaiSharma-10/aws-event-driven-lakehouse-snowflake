@@ -51,7 +51,8 @@ No card numbers are stored, not even fake ones. All names are made up by the gen
 2. **Winner:** the row with the latest `source_updated_at` wins. Job processing time and ingest time are not used, because they can change on a rerun.
 3. **Ties:** broken by file name first, then by the row's position in the file.
 4. **Corrections:** a changed amount on the same `transaction_id` is a correction, and the version with the latest `source_updated_at` wins.
-5. **Downside:** we trust the source's clock to be right, and the source to always send `source_updated_at`.
+5. **`event_time` never changes:** if a new version of a transaction has a different `event_time`, it goes to quarantine with the reason `event_time_changed`. Otherwise the payment could be counted on two days.
+6. **Downside:** we trust the source's clock to be right, and the source to always send `source_updated_at`.
 
 ## Late data
 
@@ -59,7 +60,8 @@ No card numbers are stored, not even fake ones. All names are made up by the gen
 2. **Curated:** partitioned by event date, the day the customer paid, because analysts ask for sales by that day.
 3. **Late row, up to 7 days:** the job reads the existing event-date folder, adds the late row, applies the dedupe rule on `transaction_id`, and overwrites the folder. A rerun gives the same row count. Lateness is `ingest_date` minus the event date, never today's date.
 4. **More than 7 days late:** the row goes to quarantine with the reason `too_late`. It is never deleted, and can be loaded after a review.
-5. **Downside:** one late row means rewriting a whole day, and a day's total is short until its quarantined rows are reviewed.
+5. **Late corrections:** the same 7-day limit applies. The old amount stays in curated until the correction is reviewed.
+6. **Downside:** one late row means rewriting a whole day, and a day's total is short until its quarantined rows are reviewed.
 
 ## Schema changes
 
@@ -100,6 +102,7 @@ The generator adds these on purpose, each at a rate we can set.
 | Duplicate | T100 arrives twice | Keeps one, using the dedupe rule |
 | Late row | Arrives 1–5 days after the event | Accepts it, within the 7-day limit |
 | Missing key | No `transaction_id`, `card_id` or `merchant_id` | Quarantine, reason `missing_key` |
+| Missing value | Any other required column is empty, such as `amount` or `event_time` | Quarantine, reason `missing_value` |
 | Negative amount | `-500` | Quarantine, reason `negative_amount`. The source never sends refunds in this project |
 | New column | `device_type` appears partway through | Keeps running, logs it and sends an alert |
 
