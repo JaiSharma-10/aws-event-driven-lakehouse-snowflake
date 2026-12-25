@@ -9,10 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # full history, so gitleaks can scan every commit
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install -r requirements-dev.txt
       - run: pre-commit run --all-files
+      # The pre-commit gitleaks hook scans only staged changes, and CI has none
+      - name: Scan full history for secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact --verbose
       - run: make test
     permissions:
       contents: read
