@@ -66,7 +66,8 @@ def make_transactions(
     midnight = datetime(day.year, day.month, day.day)
     transactions = []
     for i in range(1, count + 1):
-        event_time = midnight + timedelta(seconds=rng.randint(0, 86399))
+        # Stop 5 minutes before midnight, so the update below stays on the same day
+        event_time = midnight + timedelta(seconds=rng.randint(0, 86399 - 300))
         updated_at = event_time + timedelta(seconds=rng.randint(1, 300))
         transaction = {
             "transaction_id": f"T{i:06d}",
