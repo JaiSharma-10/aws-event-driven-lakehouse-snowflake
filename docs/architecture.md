@@ -33,7 +33,7 @@ Every column is required. This is the list the Glue job checks each file against
 | `card_id` | string | Links to cards |
 | `merchant_id` | string | Links to merchants |
 | `amount` | decimal(12,2) | Never negative |
-| `currency` | string | Always `USD` in this project |
+| `currency` | string | Always `INR` in this project |
 | `event_time` | timestamp | When the customer paid |
 | `source_updated_at` | timestamp | When the source wrote this version |
 
